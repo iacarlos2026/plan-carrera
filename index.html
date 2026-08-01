@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Plan">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Plan de carrera · ago–dic 2026</title>
+<style>
+:root{
+  --bg:#000; --surface:#1C1C1E; --surface-2:#2C2C2E; --surface-3:#3A3A3C;
+  --hairline:rgba(255,255,255,.10);
+  --text:#fff; --text-2:rgba(235,235,245,.60); --text-3:rgba(235,235,245,.30);
+  --accent:#B6FF2E; --accent-ink:#000; --accent-tint:rgba(182,255,46,.14);
+  --move:#FA114F; --stand:#22E1F0;
+  --r-card:22px; --r-inner:14px; --r-pill:999px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:400 16px/1.45 var(--font);
+     -webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+ol,ul{list-style:none}
+/* el padding inferior deja sitio a la barra flotante; si no, tapa el último bloque */
+.wrap{max-width:560px;margin:0 auto;padding:var(--sp-5) var(--sp-4) calc(110px + var(--safe-b))}
+
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.meta{font-size:14px;color:var(--text-2)}
+.tiny{font-size:12px;color:var(--text-2)}
+
+.card{background:var(--surface);border-radius:var(--r-card);padding:var(--sp-4);display:block;width:100%}
+.card+.card{margin-top:var(--sp-3)}
+.card--action{background:color-mix(in srgb,var(--accent) 9%,#000)}
+.card--tap{transition:transform .18s var(--ease)}
+.card--tap:active{transform:scale(.975)}
+
+/* ---- pictogramas (máscara alfa) ---- */
+.fig{width:34px;height:34px;flex:0 0 auto;background:var(--accent);
+     -webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.fig--walk{-webkit-mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKcAAACnCAQAAADeH4RnAAAEI0lEQVR42u3dLWAaQRAFYBQKh6qKi6pDReGqouKi6qpQuKgqXBUuCoVDoXCn4qqi4qpQOBRuKyrSwqXM3s3uvpl9My7h/r7McXu7e5dBGDD1kgTkJCc5meQkJzmZ5CRnW/4bG3J2zW34KMjZsypBSW1QroIkyCnKQ5AGOZUqEwTU/ncmFKg3THIqcwZyamKSU5kzkLMtx+TUzA05EU51cpKTnMY4V+RkQ8kd556cvCviPTt7lNjfSU7N/MLeeN1ccqyoxCnPkUyOs3MWiKs5Sk9/MR7R9s4eJ3SSgJzkJCfTF+eotVG0IqfTRrsFTmmMyXktF5Z6j7A5h9a6ipE5g71xIVzO7jEkpx4mXH2W3oFxCOTEqEtAUPuY5FTFZG+8MmblnNOgH9VyvoVATsyT/D1uauRMGdVxBnJawQxhUQ/na8gRlXDuxf3r5LyauwiMfvFcA2dMZZk/3ZEw38jZn3OreO13znk9blWbUr/q5tRvmVbMOSCnHuf5ZxsPjfmUK/8addBa8c0r574Ip9tnMuMO2MXdOwrnNBrs//FQD+ebQm0OwhqxRktw9j/VT+JlyCkeGQL8JrXJGb/U0DrnTQTnriNnXNO/sczZJGxzdl9ybZUzXRP+pWd79Zmc+l0nTjjn6pyx7wtJSIpwXW9UEEadQF/9cerV1F0H0FndnJ+ubPe25CmfCvMp24Wo/xQeA5zynR8nqyVpHD1xpj01JfGTnOnGU01xNj2/5yYZBgENcY5aPjvJdNmYXZ04YY6z73W4736dPzG/sdGMj+XI2ai5s3eTGcshnZ98wJgDj84JOVSBfpOp0+yukvMxmkEaoxo5z4E0bwsr5fzT2pN/9sE6KNoOkZOgKJzfW362tgxauhKd1WfJja96T7EhZwva5W+k/4PwnpyXnDs/9YlxDXdzwpfb9EFpfJOcrVwuQJGa6/KxeljQUhueqE5oqJ5Te4YIOUUsj0LOBTll4/Cm6rPMZpskc5Or5UwzWXtOzrbY2q1PC9UZ84r+CjlPHUjI2Xn4wvCgBx7n3QdL3eM8KojE2b26Kn95hTanAVC8YV8NzqYOzv6jP+D1mXNjOxUGaFC0+R16nGPfnJLYqK3J4Ztq4glk6xrhgubZzLbQ44FOOfUPHhTUJqZ82s3JG2epJy2L1GfqDcwSPjwACGq1NmM4Z144U1cPXH1axgQETbdq2fjOEzlxahMO1DrmIMyRQK1jgtVnOc5Z9j9fsMmZ/9CkE2t/2OMsUycg9am9wpdiByWLlS1OSSwLcgZ/nPYbZ5k4XwofjjPO0u/xcMa5zPcuwiSzTIx9d6a/L7n2btnPfjgRhvmMtTunAEMMrm4yj60HkvffMYVS+5BipZfzhIdZMdtBTfd3vj+tvs5OeUnqcgZdBUkCcpKTnExykpOczA/yNy4ij6AUtLDcAAAAAElFTkSuQmCC);mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKcAAACnCAQAAADeH4RnAAAEI0lEQVR42u3dLWAaQRAFYBQKh6qKi6pDReGqouKi6qpQuKgqXBUuCoVDoXCn4qqi4qpQOBRuKyrSwqXM3s3uvpl9My7h/r7McXu7e5dBGDD1kgTkJCc5meQkJzmZ5CRnW/4bG3J2zW34KMjZsypBSW1QroIkyCnKQ5AGOZUqEwTU/ncmFKg3THIqcwZyamKSU5kzkLMtx+TUzA05EU51cpKTnMY4V+RkQ8kd556cvCviPTt7lNjfSU7N/MLeeN1ccqyoxCnPkUyOs3MWiKs5Sk9/MR7R9s4eJ3SSgJzkJCfTF+eotVG0IqfTRrsFTmmMyXktF5Z6j7A5h9a6ipE5g71xIVzO7jEkpx4mXH2W3oFxCOTEqEtAUPuY5FTFZG+8MmblnNOgH9VyvoVATsyT/D1uauRMGdVxBnJawQxhUQ/na8gRlXDuxf3r5LyauwiMfvFcA2dMZZk/3ZEw38jZn3OreO13znk9blWbUr/q5tRvmVbMOSCnHuf5ZxsPjfmUK/8addBa8c0r574Ip9tnMuMO2MXdOwrnNBrs//FQD+ebQm0OwhqxRktw9j/VT+JlyCkeGQL8JrXJGb/U0DrnTQTnriNnXNO/sczZJGxzdl9ybZUzXRP+pWd79Zmc+l0nTjjn6pyx7wtJSIpwXW9UEEadQF/9cerV1F0H0FndnJ+ubPe25CmfCvMp24Wo/xQeA5zynR8nqyVpHD1xpj01JfGTnOnGU01xNj2/5yYZBgENcY5aPjvJdNmYXZ04YY6z73W4736dPzG/sdGMj+XI2ai5s3eTGcshnZ98wJgDj84JOVSBfpOp0+yukvMxmkEaoxo5z4E0bwsr5fzT2pN/9sE6KNoOkZOgKJzfW362tgxauhKd1WfJja96T7EhZwva5W+k/4PwnpyXnDs/9YlxDXdzwpfb9EFpfJOcrVwuQJGa6/KxeljQUhueqE5oqJ5Te4YIOUUsj0LOBTll4/Cm6rPMZpskc5Or5UwzWXtOzrbY2q1PC9UZ84r+CjlPHUjI2Xn4wvCgBx7n3QdL3eM8KojE2b26Kn95hTanAVC8YV8NzqYOzv6jP+D1mXNjOxUGaFC0+R16nGPfnJLYqK3J4Ztq4glk6xrhgubZzLbQ44FOOfUPHhTUJqZ82s3JG2epJy2L1GfqDcwSPjwACGq1NmM4Z144U1cPXH1axgQETbdq2fjOEzlxahMO1DrmIMyRQK1jgtVnOc5Z9j9fsMmZ/9CkE2t/2OMsUycg9am9wpdiByWLlS1OSSwLcgZ/nPYbZ5k4XwofjjPO0u/xcMa5zPcuwiSzTIx9d6a/L7n2btnPfjgRhvmMtTunAEMMrm4yj60HkvffMYVS+5BipZfzhIdZMdtBTfd3vj+tvs5OeUnqcgZdBUkCcpKTnExykpOczA/yNy4ij6AUtLDcAAAAAElFTkSuQmCC)}
+.fig--run{-webkit-mask-image:url(data:image/png;base64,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);mask-image:url(data:image/png;base64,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)}
+.fig--tread{-webkit-mask-image:url(data:image/png;base64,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);mask-image:url(data:image/png;base64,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)}
+
+
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:var(--r-pill);
+      background:var(--surface-2);font-size:12px;font-weight:600;color:var(--text-2);white-space:nowrap}
+.pill--accent{background:var(--accent-tint);color:var(--accent)}
+.pill--warn{background:rgba(250,17,79,.16);color:#FF7098}
+.pills{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+
+.head{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-5)}
+.iconbtn{width:38px;height:38px;flex:0 0 auto;border-radius:50%;background:var(--surface-2);
+         display:grid;place-items:center;font-size:19px;color:var(--text)}
+.iconbtn:active{transform:scale(.92)}
+
+/* ---- lista de sesiones de la semana ---- */
+.srow{display:flex;align-items:center;gap:var(--sp-3)}
+.srow .txt{flex:1;min-width:0}
+.srow .day{display:block;font-size:12px;font-weight:700;color:var(--accent);
+           text-transform:uppercase;letter-spacing:.05em}
+.srow .name{display:block;font-size:17px;font-weight:600;margin-top:3px;line-height:1.3}
+.srow .sub{display:block;font-size:13px;color:var(--text-2);margin-top:3px}
+.chev{width:24px;height:24px;flex:0 0 auto;border-radius:50%;background:var(--surface-3);
+      color:var(--text-2);display:grid;place-items:center;font-size:14px}
+
+/* ---- pasos de la sesión ---- */
+.steps{counter-reset:s}
+.step{display:flex;gap:var(--sp-3);padding:var(--sp-4) 0}
+.step+.step{border-top:1px solid var(--hairline)}
+.step .num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--surface-2);color:var(--text-2);
+           display:grid;place-items:center;font-size:13px;font-weight:700}
+.step--key .num{background:var(--accent);color:var(--accent-ink)}
+.step .body{flex:1;min-width:0}
+.step h3{font-size:17px;font-weight:600;line-height:1.3}
+.step p{font-size:15px;color:var(--text-2);margin-top:2px}
+.set{margin-top:var(--sp-3);border-radius:var(--r-inner);overflow:hidden}
+.set div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);
+         padding:11px var(--sp-3)}
+.set .on{background:var(--accent-tint)}
+.set .off{background:var(--surface-2)}
+.set .what{font-size:16px;font-weight:700}
+.set .on .what{color:var(--accent)}
+.set .how{font-size:14px;color:var(--text-2);text-align:right}
+.set .on .how{color:var(--text)}
+
+.note{background:var(--surface-2);border-radius:var(--r-inner);padding:var(--sp-3);
+      font-size:14px;color:var(--text-2);margin-top:var(--sp-3)}
+.note b{color:var(--text)}
+
+details{background:var(--surface);border-radius:var(--r-card);padding:var(--sp-4);margin-top:var(--sp-3)}
+summary{font-size:16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--text-2)}
+details[open] summary::after{content:"–"}
+details ul{margin:var(--sp-3) 0 0 var(--sp-4);font-size:14px;color:var(--text-2)}
+details li{list-style:disc}
+details li+li{margin-top:6px}
+details li b{color:var(--text)}
+
+/* ---- bottom sheet con calendario ---- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+       opacity:0;pointer-events:none;transition:opacity .25s var(--ease);z-index:20}
+.sheet{position:fixed;left:50%;bottom:0;width:min(100%,480px);z-index:21;max-height:92vh;
+       display:flex;flex-direction:column;background:#151517;
+       border-radius:26px 26px 0 0;border-top:1px solid var(--hairline);
+       transform:translate(-50%,101%);transition:transform .32s var(--ease);
+       padding-bottom:var(--safe-b)}
+body.sheet-open .scrim{opacity:1;pointer-events:auto}
+body.sheet-open .sheet{transform:translate(-50%,0)}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--surface-3);margin:10px auto 4px}
+
+.calnav{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4) 0}
+.calnav h2{flex:1;text-transform:uppercase;letter-spacing:.04em;font-size:19px}
+.calnav button{width:36px;height:36px;border-radius:50%;background:var(--surface);
+               display:grid;place-items:center;font-size:18px;color:var(--accent)}
+.calnav button[disabled]{color:var(--text-3)}
+
+.cal{padding:var(--sp-3) var(--sp-4) 0}
+.cal .dow,.cal .grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal .dow span{text-align:center;font-size:12px;font-weight:700;color:var(--text-2);padding-bottom:6px}
+.cal .grid{row-gap:2px}
+/* .cel y no .day: .day ya nombra el eyebrow de la fila de sesión y el aspect-ratio la deformaba */
+.cel{position:relative;aspect-ratio:1;display:grid;place-items:center;
+     font-size:16px;font-weight:600;color:var(--text);border:0;background:none}
+.cel[disabled]{color:var(--text-3);font-weight:400}
+.cel.on{background:var(--accent-tint);color:var(--accent);font-weight:700}
+.cel.on.first{border-radius:var(--r-pill) 0 0 var(--r-pill)}
+.cel.on.last{border-radius:0 var(--r-pill) var(--r-pill) 0}
+.cel.today::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;
+                  border-radius:50%;background:var(--accent)}
+
+.calfoot{margin-top:auto;padding:var(--sp-4);border-top:1px solid var(--hairline);
+         display:flex;align-items:center;gap:var(--sp-3)}
+.calfoot .info{flex:1;min-width:0}
+.calfoot .info b{display:block;font-size:17px;font-weight:700}
+.calfoot .btn{background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px;
+              padding:13px 20px;border-radius:var(--r-pill);white-space:nowrap}
+.calfoot .btn:active{transform:scale(.96)}
+
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));z-index:10;
+     display:flex;gap:var(--sp-2);padding:6px;border-radius:var(--r-pill);
+     background:rgba(28,28,30,.78);backdrop-filter:blur(24px) saturate(180%);
+     border:1px solid var(--hairline)}
+.bar button{padding:10px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600}
+.bar .primary{background:var(--accent);color:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+
+<div class="bar">
+  <button id="btnWeek">Calendario</button>
+  <button class="primary" id="btnToday">Hoy</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Elegir semana">
+  <div class="grab"></div>
+  <div class="calnav">
+    <h2 id="calTitle"></h2>
+    <button id="prevM" aria-label="Mes anterior">‹</button>
+    <button id="nextM" aria-label="Mes siguiente">›</button>
+  </div>
+  <div class="cal">
+    <div class="dow"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="grid" id="calGrid"></div>
+    <p class="tiny" style="margin-top:var(--sp-3)">Toca cualquier día: se selecciona la semana completa.</p>
+  </div>
+  <div class="calfoot">
+    <span class="info" id="calInfo"></span>
+    <button class="btn" id="calGo">Ver</button>
+  </div>
+</section>
+
+<script>
+const PACE={"6.0":"10:00","6.5":"9:14","7.0":"8:34","7.5":"8:00","8.0":"7:30","8.5":"7:03",
+            "9.0":"6:40","9.5":"6:19","10.0":"6:00","10.5":"5:43","11.0":"5:27","11.5":"5:13","12.0":"5:00"};
+
+const PHASES=[
+ {n:"Fase 0 · Agosto", goal:"Mecánica y blindaje tibial"},
+ {n:"Fase 1 · Septiembre", goal:"Continuidad hasta 20 min seguidos"},
+ {n:"Fase 2 · Octubre", goal:"Volumen y primeros ritmos"},
+ {n:"Fase 3 · Noviembre", goal:"Umbral"},
+ {n:"Fase 4 · Diciembre", goal:"Velocidad específica y test"}];
+
+// [semana, inicio, fin, fase, descarga, entre semana, viernes, sábado]  — notación original del plan
+const RAW=[
+ [1,"2026-08-01","2026-08-02",0,0,"Sesión ya hecha el sábado 1","Hecha","25' caminata inclinada"],
+ [2,"2026-08-03","2026-08-09",0,0,"20' caminata inclinada","8 x (1' a 7.5 / 2' cam 6.0)","25' caminata inclinada + 4 x (1' a 7.5)"],
+ [3,"2026-08-10","2026-08-16",0,0,"20' caminata inclinada","8 x (1'30 a 7.5 / 1'30 cam 6.0)","30' caminata inclinada + 5 x (1' a 8.0)"],
+ [4,"2026-08-17","2026-08-23",0,0,"20' caminata inclinada","7 x (2' a 7.5 / 1'30 cam)","30' caminata inclinada + 6 x (1' a 8.0)"],
+ [5,"2026-08-24","2026-08-30",0,1,"20' caminata suave","6 x (1'30 a 8.0 / 1'30 cam)","25' caminata inclinada"],
+ [6,"2026-08-31","2026-09-06",1,0,"20' caminata inclinada","6 x (3' a 8.0 / 2' cam)","5 x (4' a 7.5 / 2' cam)"],
+ [7,"2026-09-07","2026-09-13",1,0,"15' trote 7.5","5 x (5' a 8.0 / 2' cam)","4 x (6' a 7.5 / 2' cam)"],
+ [8,"2026-09-14","2026-09-20",1,0,"15' trote 8.0","4 x (7' a 8.0 / 2' cam)","15' continuos a 7.5"],
+ [9,"2026-09-21","2026-09-27",1,0,"15' trote 8.0","3 x (10' a 8.0 / 2' cam)","20' continuos a 7.5-8.0"],
+ [10,"2026-09-28","2026-10-04",1,1,"20' caminata inclinada","15' continuos a 8.0",'15\' continuos + 4 rectas de 20" a 10.0'],
+ [11,"2026-10-05","2026-10-11",2,0,"20' trote 8.0",'20\' continuos a 8.5 + 6 rectas de 20"',"25' continuos a 8.0"],
+ [12,"2026-10-12","2026-10-18",2,0,"20' trote 8.0","8 x (1' a 10.0 / 1'30 trote 7.5)","28' continuos a 8.0-8.5"],
+ [13,"2026-10-19","2026-10-25",2,0,"20' trote 8.5","10 x (1' a 10.0 / 1'30 trote 7.5)","30' continuos a 8.5"],
+ [14,"2026-10-26","2026-11-01",2,0,"20' trote 8.5","6 x (2' a 10.0 / 2' trote 7.5)","32' continuos a 8.5"],
+ [15,"2026-11-02","2026-11-08",2,1,"20' caminata inclinada","20' suaves + 6 rectas","TEST: 2 km al máximo sostenible"],
+ [16,"2026-11-09","2026-11-15",3,0,"20' trote 8.5","2 x (8' a 9.5 / 3' trote 7.5)","35' continuos a 8.5"],
+ [17,"2026-11-16","2026-11-22",3,0,"20' trote 8.5","6 x (2' a 10.5 / 2' trote 7.5)","38' continuos a 8.5"],
+ [18,"2026-11-23","2026-11-29",3,0,"20' trote 9.0","3 x (6' a 10.0 / 3' trote 7.5)","40' continuos a 8.5-9.0"],
+ [19,"2026-11-30","2026-12-06",3,1,"20' caminata inclinada","20' suaves + 6 rectas a 11.5","30' continuos a 8.5"],
+ [20,"2026-12-07","2026-12-13",4,0,"20' trote 9.0","5 x (800 m a 10.5-11.0 / 2'30 cam)","35' continuos a 9.0"],
+ [21,"2026-12-14","2026-12-20",4,0,"20' trote 9.0","4 x (1000 m a 10.5 / 3' cam)","40' continuos a 9.0"],
+ [22,"2026-12-21","2026-12-27",4,0,"20' trote 9.0","3 x (1200 m a 10.0-10.5 / 3' cam)","30' suaves a 8.5"],
+ [23,"2026-12-28","2027-01-02",4,0,"Martes: 15' + 4 rectas","TEST FINAL: 5 km al máximo sostenible","30' regenerativos a 8.0"]];
+
+const DAYS=[
+ {label:"Martes o miércoles", tag:"opcional", dur:"20 min"},
+ {label:"Viernes", tag:"la importante", dur:"30–45 min"},
+ {label:"Sábado", tag:"base", dur:"30–50 min"}];
+
+const WEEKS=RAW.map(r=>({n:r[0],from:r[1],to:r[2],phase:r[3],deload:!!r[4],
+  s:[{...DAYS[0],raw:r[5]},{...DAYS[1],raw:r[6]},{...DAYS[2],raw:r[7]}]}));
+
+/* ================== traducir la notación del plan a lenguaje normal ==================
+   El plan viene en notación tipo "8 x (1'30 a 7.5 / 1'30 cam 6.0)". Nadie que lo ve por
+   primera vez lo entiende, así que se convierte a pasos con verbo, tiempo y velocidad. */
+
+const mmss=t=>{                                    // "1'30" -> "1:30" ; "2'" -> "2 min"
+  const m=t.match(/(\d+)'(\d+)?/); if(!m) return t;
+  return m[2] ? `${m[1]}:${m[2]}` : `${m[1]} min`;
+};
+const minsOf=t=>{ const m=t.match(/(\d+)'(\d+)?/); return m ? +m[1]+(m[2]?+m[2]/60:0) : 0 };
+// el plan usa rangos ("7.5-8.0"); se muestran tal cual, sin elegir por ti
+const pace=v=>{
+  if(!v) return "ritmo cómodo";
+  const [a,b]=v.split("-");
+  if(b) return `${a}–${b} km/h · ${PACE[a]||"?"}–${PACE[b]||"?"} min/km`;  // mismo orden que las velocidades
+  return PACE[a] ? `${a} km/h · ${PACE[a]} min/km` : `${a} km/h`;
+};
+const VEL="[\\d.]+(?:-[\\d.]+)?";
+
+function esfuerzo(s){                              // un lado de la repetición
+  s=s.trim();
+  let m;
+  if((m=s.match(new RegExp(`^(\\d+) m a (${VEL})`))))
+    return {verbo:"Corre", cuanto:`${m[1]} m`, vel:m[2], duro:true};
+  if((m=s.match(new RegExp(`^([\\d']+\\d*)\\s*cam(?:inata)?\\s*(${VEL})?`))))
+    return {verbo:"Camina", cuanto:mmss(m[1]), vel:m[2]||"6.0", min:minsOf(m[1])};
+  if((m=s.match(new RegExp(`^([\\d']+\\d*)\\s*trote\\s*(${VEL})`))))
+    return {verbo:"Trota suave", cuanto:mmss(m[1]), vel:m[2], min:minsOf(m[1])};
+  if((m=s.match(new RegExp(`^([\\d']+\\d*)\\s*a\\s*(${VEL})`))))
+    return {verbo:"Corre", cuanto:mmss(m[1]), vel:m[2], min:minsOf(m[1]), duro:true};
+  return null;
+}
+
+function traducir(raw){
+  const pasos=[]; let ok=true;
+  raw.replace(/^Martes:\s*/i,"").split(" + ").forEach(part=>{
+    const t=part.trim();
+    let m;
+    if(/^hecha$|^sesión ya/i.test(t)){ pasos.push({tipo:"hecha"}); return }
+    if((m=t.match(/^TEST[^:]*:\s*([\d.]+) km/i))){ pasos.push({tipo:"test",km:m[1]}); return }
+    if((m=t.match(/^(\d+) x \((.+?)(?:\s*\/\s*(.+?))?\)$/))){
+      const on=esfuerzo(m[2]), off=m[3]?esfuerzo(m[3]):null;
+      if(on){ pasos.push({tipo:"series",n:+m[1],on,off,
+        min:+m[1]*((on.min||1.2)+(off?off.min||0:0))}); return }
+    }
+    if((m=t.match(/^(\d+)'\s*caminata (inclinada|suave)/i))){
+      pasos.push({tipo:"cuesta",min:+m[1],suave:m[2].toLowerCase()==="suave"}); return }
+    // el plan a veces no da velocidad de rectas: entonces no se inventa
+    if((m=t.match(new RegExp(`^(\\d+) rectas(?: de (\\d+)")?(?: a (${VEL}))?`))))
+      { pasos.push({tipo:"rectas",n:+m[1],seg:+m[2]||20,vel:m[3],min:+m[1]*1.3}); return }
+    if((m=t.match(new RegExp(`^(\\d+)'\\s*(continuos|suaves|regenerativos|trote)?\\s*(?:a\\s*)?(${VEL})?`)))){
+      pasos.push({tipo:"continuo",min:+m[1],vel:m[3],
+                  suave:/suaves|regenerativos/.test(m[2]||"")}); return }
+    ok=false; pasos.push({tipo:"crudo",txt:t});
+  });
+  return {pasos,ok};
+}
+
+/* --------- render de un paso en lenguaje normal --------- */
+function pasoHTML(p){
+  switch(p.tipo){
+    case "hecha": return {h:"Ya hecha", p:"Esta sesión ya está registrada. Nada que ejecutar hoy.", key:false};
+    case "cuesta": return p.suave
+      ? {h:`Camina ${p.min} min suave`, p:"Sin inclinación fuerte. Es semana de descarga: la idea es moverte, no cansarte.", key:true}
+      : {h:`Camina ${p.min} min en subida`,
+         p:"Inclinación 8–12%, a 6.0–6.5 km/h. Debes respirar fuerte pero poder hablar en frases cortas.", key:true};
+    case "continuo": return {h:`Trota ${p.min} min sin parar`,
+      p:(p.vel?`A ${pace(p.vel)}.`:(p.suave?"A ritmo cómodo, el de tus rodajes fáciles.":"A ritmo cómodo."))+" Inclinación 1%.", key:true};
+    case "test": return {h:`Corre ${p.km} km al máximo que puedas sostener`,
+      p:`Ritmo alto pero constante: la idea es terminar los ${p.km} km, no salir a tope. Anota el tiempo.`, key:true};
+    case "rectas": return {h:`${p.n} rectas de ${p.seg} segundos`,
+      p:`${p.vel?`A ${p.vel} km/h`:"A ritmo cómodo-rápido"}, con pasos muy rápidos y cortos, `+
+        "caminando 1 minuto entre cada una.", key:true};
+    case "series": {
+      const set=`<div class="set">
+        <div class="on"><span class="what">${p.on.verbo}</span>
+          <span class="how">${p.on.cuanto} · ${pace(p.on.vel)}</span></div>
+        ${p.off?`<div class="off"><span class="what">${p.off.verbo}</span>
+          <span class="how">${p.off.cuanto} · ${p.off.vel} km/h</span></div>`:""}</div>`;
+      return {h:`Repite ${p.n} veces`, p:p.off?"Sin parar la caminadora entre una y otra: solo cambia la velocidad.":"", extra:set, key:true};
+    }
+    default: return {h:p.txt, p:"", key:true};
+  }
+}
+
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const MESC=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const d=s=>new Date(s+"T12:00:00");
+const fecha=w=>{const a=d(w.from),b=d(w.to);
+  return a.getMonth()===b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MESC[b.getMonth()]}`
+                                     : `${a.getDate()} ${MESC[a.getMonth()]} – ${b.getDate()} ${MESC[b.getMonth()]}`};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+// resumen de una línea para la tarjeta de la semana
+function resumen(raw){
+  const {pasos}=traducir(raw);
+  return pasos.map(p=>{
+    if(p.tipo==="series") return `${p.n} × ${p.on.cuanto} ${p.on.duro?"fuerte":"suave"}`;
+    if(p.tipo==="continuo") return `${p.min} min continuos`;
+    if(p.tipo==="cuesta") return `${p.min} min ${p.suave?"caminando suave":"en subida"}`;
+    if(p.tipo==="rectas") return `${p.n} rectas`;
+    if(p.tipo==="test") return `Test de ${p.km} km`;
+    if(p.tipo==="hecha") return "Ya hecha";
+    return p.txt;
+  }).join(" + ");
+}
+const duracion=raw=>{
+  const {pasos}=traducir(raw);
+  if(pasos.some(p=>p.tipo==="hecha")) return null;
+  const t=pasos.reduce((a,p)=>a+(p.min||0),0);
+  return t ? Math.round(t)+8 : null;                       // +5 calentar +3 enfriar
+};
+const icono=(raw,i)=> i===0 ? "tread" : (/caminata|hecha|sesión ya/i.test(raw) ? "walk" : "run");
+
+/* ================== vistas ================== */
+const app=document.getElementById("app");
+let cur={week:null,sess:null};
+
+function viewWeek(n){
+  const w=WEEKS.find(x=>x.n===n), ph=PHASES[w.phase];
+  app.innerHTML=`
+    <div class="head"><div style="flex:1">
+      <p class="eyebrow">${esc(ph.n)}</p>
+      <h1>Semana ${w.n}</h1>
+      <p class="meta">${fecha(w)}</p>
+    </div></div>
+    <div class="pills" style="margin-bottom:var(--sp-4)">
+      ${w.deload?'<span class="pill pill--accent">Semana de descarga</span>':""}
+      ${w.s.some(s=>/TEST/.test(s.raw))?'<span class="pill pill--warn">Semana de test</span>':""}
+      <span class="pill">${esc(ph.goal)}</span>
+    </div>
+    ${w.s.map((s,i)=>{const dur=duracion(s.raw);return `
+      <button class="card card--action card--tap" data-s="${i}">
+        <div class="srow">
+          <span class="fig fig--${icono(s.raw,i)}"></span>
+          <span class="txt">
+            <span class="day">${esc(s.label)}${s.tag==="opcional"?" · opcional":""}</span>
+            <span class="name">${esc(resumen(s.raw))}</span>
+            ${dur?`<span class="sub">≈ ${dur} min en total</span>`:""}
+          </span>
+          <span class="chev">›</span>
+        </div>
+      </button>`}).join("")}
+    <p class="tiny" style="margin-top:var(--sp-4)">
+      Si esta semana solo puedes una, haz la del viernes. Circuito antiperiostitis 3 ×/semana tras pesas.</p>`;
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>go(n,+b.dataset.s));
+}
+
+function viewSession(n,i){
+  const w=WEEKS.find(x=>x.n===n), s=w.s[i], {pasos}=traducir(s.raw);
+  const hecha=pasos.some(p=>p.tipo==="hecha");
+  const hayCuesta=pasos.some(p=>p.tipo==="cuesta");
+  const hayCorrer=pasos.some(p=>["series","continuo","rectas","test"].includes(p.tipo));
+  const dur=duracion(s.raw);
+
+  const lista=[];
+  if(!hecha) lista.push({h:"Calienta 5 minutos",p:"Caminando a 6.0 km/h. Sin prisa.",key:false});
+  pasos.forEach(p=>lista.push(pasoHTML(p)));
+  if(!hecha) lista.push({h:"Enfría 3 minutos",p:"Caminando a 6.0 km/h hasta que baje el pulso.",key:false});
+
+  app.innerHTML=`
+    <div class="head">
+      <button class="iconbtn" id="back" aria-label="Volver a la semana">‹</button>
+      <div><p class="eyebrow">Semana ${w.n} · ${esc(fecha(w))}</p><h2>${esc(s.label)}</h2></div>
+    </div>
+
+    <div class="card"><ol class="steps">
+      ${lista.map((x,k)=>`
+        <li class="step ${x.key?"step--key":""}">
+          <span class="num">${k+1}</span>
+          <div class="body">
+            <h3>${x.h}</h3>
+            ${x.p?`<p>${x.p}</p>`:""}
+            ${x.extra||""}
+          </div>
+        </li>`).join("")}
+    </ol></div>
+
+    <div class="pills" style="margin-top:var(--sp-4)">
+      ${dur?`<span class="pill pill--accent">≈ ${dur} min en total</span>`:""}
+      ${hayCuesta?'<span class="pill">Inclinación 8–12% al caminar</span>':""}
+      ${hayCorrer?'<span class="pill">Inclinación 1% al correr</span>':""}
+      ${hayCorrer?'<span class="pill">Cadencia 170–180 pasos/min</span>':""}
+      ${i===0?'<span class="pill">En elíptica: 150–165 rpm</span>':""}
+    </div>
+
+    ${i===0?`<div class="note"><b>Este día la elíptica es la mejor opción</b>, no el sustituto: vienes de pesas y
+      la pantorrilla fatigada con impacto es como se dispara la periostitis. 20 min, sin colgarte de la barra.
+      Desde la semana 6: 3 min suave + 5 × (2 min fuerte / 1 min suave) + 2 min suave.</div>`:""}
+    ${n===1&&i===2?`<div class="note">Nada de trote todavía: primero hay que ver cómo responden las tibias.</div>`:""}
+    ${pasos.some(p=>p.tipo==="test"&&p.km==="2")?`<div class="note"><b>Este número es tu referencia.</b>
+      Contra él comparas el test de 5 km de diciembre. Anótalo.</div>`:""}
+    ${pasos.some(p=>p.tipo==="test"&&p.km==="5")?`<div class="note"><b>Cómo repartirlo:</b> los primeros 2 km a
+      9.0 km/h. Si llegas con control, sube a 9.5. El último kilómetro, todo lo que quede.</div>`:""}
+
+    <details>
+      <summary>Qué anotar al terminar</summary>
+      <ul>
+        <li>Velocidad e inclinación reales</li>
+        <li>Tiempo total de trote</li>
+        <li><b>Cadencia medida</b> a mitad de sesión: cuenta las pisadas de un solo pie durante 30 s y multiplica por 4</li>
+        <li>Esfuerzo percibido del 1 al 10</li>
+        <li><b>Tibias:</b> 0 nada / 1 leve, se fue / 2 ardor durante / 3 dolor persistente</li>
+      </ul>
+      <p class="tiny" style="margin-top:var(--sp-3)">Dos "2" en la misma semana: aplica descarga aunque el plan no lo diga.</p>
+    </details>
+
+    <details>
+      <summary>Si algo duele</summary>
+      <ul>
+        <li><b>Molestia difusa</b> que se va al calentar y no deja rastro → normal, continúa.</li>
+        <li><b>Ardor en el borde interno de la tibia</b> que dura horas → repite la semana anterior, sube cadencia,
+            cambia trote por caminata en subida.</li>
+        <li><b>Dolor que empeora al correr</b> o molesta al día siguiente → para 7–10 días. Solo bici o elíptica y fuerza.</li>
+        <li><b>Dolor puntual "a punta de dedo"</b> en el hueso, que duele al presionar o de noche →
+            alto total, sospecha de fractura por estrés. Médico.</li>
+      </ul>
+      <p class="tiny" style="margin-top:var(--sp-3)">La periostitis duele en una franja de varios centímetros;
+        la fractura por estrés, en un punto que tapas con la yema del dedo.</p>
+    </details>
+
+    <p class="tiny" style="margin-top:var(--sp-4)">Notación original del plan: ${esc(s.raw)}</p>`;
+
+  const b=document.getElementById("back");
+  if(b) b.onclick=()=>history.back();
+}
+
+/* ================== navegación ================== */
+function render(){ cur.sess===null ? viewWeek(cur.week) : viewSession(cur.week,cur.sess); window.scrollTo(0,0) }
+function fromHash(){
+  const m=location.hash.match(/^#s(\d+)(?:-(\d))?$/);
+  return m ? {week:+m[1], sess:m[2]!==undefined?+m[2]:null} : null;
+}
+function go(week,sess=null,push=true){
+  cur={week,sess};
+  if(push) history.pushState(cur,"", `#s${week}${sess!==null?"-"+sess:""}`);
+  closeSheet(); render();
+}
+addEventListener("popstate",e=>{ const st=e.state||fromHash(); if(st){cur=st;closeSheet();render()} });
+
+/* ================== calendario ================== */
+const sheet=document.getElementById("sheet"), scrim=document.getElementById("scrim");
+const grid=document.getElementById("calGrid"), title=document.getElementById("calTitle");
+const info=document.getElementById("calInfo"), btnGo=document.getElementById("calGo");
+const PRIMERO={y:2026,m:7}, ULTIMO={y:2027,m:0};        // agosto 2026 – enero 2027
+let mesVista={...PRIMERO}, selSemana=1;
+
+const semanaDe=fecha=>WEEKS.find(w=>fecha>=d(w.from)&&fecha<=d(w.to));
+const mismoDia=(a,b)=>a.toDateString()===b.toDateString();
+
+function pintaCal(){
+  const {y,m}=mesVista, hoy=new Date();
+  title.textContent=`${MES[m]} ${y}`;
+  document.getElementById("prevM").disabled = (y===PRIMERO.y&&m===PRIMERO.m);
+  document.getElementById("nextM").disabled = (y===ULTIMO.y&&m===ULTIMO.m);
+
+  const primero=new Date(y,m,1,12), dias=new Date(y,m+1,0).getDate();
+  const offset=(primero.getDay()+6)%7;                   // lunes = 0
+  let html="";
+  for(let i=0;i<offset;i++) html+='<span></span>';
+  for(let n=1;n<=dias;n++){
+    const f=new Date(y,m,n,12), w=semanaDe(f);
+    const on=w&&w.n===selSemana;
+    const col=(offset+n-1)%7;
+    html+=`<button class="cel${on?" on":""}${on&&col===0?" first":""}${on&&col===6?" last":""}`+
+          `${mismoDia(f,hoy)?" today":""}" ${w?`data-w="${w.n}"`:"disabled"}>${n}</button>`;
+  }
+  grid.innerHTML=html;
+  grid.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{ selSemana=+b.dataset.w; pintaCal() });
+
+  const w=WEEKS.find(x=>x.n===selSemana);
+  info.innerHTML=`<b>Semana ${w.n}</b><span class="tiny">${fecha(w)} · ${PHASES[w.phase].goal}</span>`;
+  btnGo.textContent=`Ver semana ${w.n}`;
+}
+function saltaMes(k){
+  let {y,m}=mesVista; m+=k;
+  if(m<0){m=11;y--} if(m>11){m=0;y++}
+  mesVista={y,m}; pintaCal();
+}
+document.getElementById("prevM").onclick=()=>saltaMes(-1);
+document.getElementById("nextM").onclick=()=>saltaMes(1);
+btnGo.onclick=()=>go(selSemana);
+
+function openSheet(){
+  selSemana=cur.week||1;
+  const w=WEEKS.find(x=>x.n===selSemana), f=d(w.from);
+  mesVista={y:f.getFullYear(),m:f.getMonth()};
+  pintaCal();
+  document.body.classList.add("sheet-open");
+}
+function closeSheet(){
+  if(!document.body.classList.contains("sheet-open")) return;
+  document.body.classList.remove("sheet-open");
+  // el toque que cierra el sheet, si no, cae sobre la tarjeta que queda debajo
+  app.style.pointerEvents="none";
+  setTimeout(()=>app.style.pointerEvents="",400);
+}
+scrim.onclick=closeSheet;
+document.getElementById("btnWeek").onclick=openSheet;
+
+function semanaHoy(){
+  const t=new Date(), w=semanaDe(t);
+  return w ? w.n : (t<d(WEEKS[0].from) ? 1 : WEEKS[WEEKS.length-1].n);
+}
+document.getElementById("btnToday").onclick=()=>go(semanaHoy());
+
+/* ================== arranque ================== */
+// sin almacenamiento: siempre abre en la semana de hoy, con el calendario delante
+const inicial=fromHash();
+if(inicial){ go(inicial.week, inicial.sess, false) }
+else { go(semanaHoy(), null, false); openSheet() }
+
+// comprobación: ninguna sesión del plan debe quedarse sin traducir
+WEEKS.forEach(w=>w.s.forEach((s,i)=>{
+  if(!traducir(s.raw).ok) console.warn("sin traducir:", w.n, i, s.raw);
+}));
+</script>
+</body>
+</html>
