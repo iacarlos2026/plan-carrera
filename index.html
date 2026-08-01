@@ -22,7 +22,10 @@
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;
   --ease:cubic-bezier(.32,.72,0,1);
+  --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --safe-r:env(safe-area-inset-right,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);font:400 16px/1.45 var(--font);
@@ -30,8 +33,13 @@ body{background:var(--bg);color:var(--text);font:400 16px/1.45 var(--font);
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 ol,ul{list-style:none}
-/* el padding inferior deja sitio a la barra flotante; si no, tapa el último bloque */
-.wrap{max-width:560px;margin:0 auto;padding:var(--sp-5) var(--sp-4) calc(110px + var(--safe-b))}
+/* áreas seguras: en pantalla completa el notch se come la cabecera si no se reserva arriba.
+   Abajo hay que dejar sitio además a la barra flotante. */
+.wrap{max-width:560px;margin:0 auto;
+      padding-top:calc(var(--sp-5) + var(--safe-t));
+      padding-left:calc(var(--sp-4) + var(--safe-l));
+      padding-right:calc(var(--sp-4) + var(--safe-r));
+      padding-bottom:calc(120px + var(--safe-b))}
 
 h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 h2{font-size:21px;font-weight:700;letter-spacing:-.01em}
@@ -111,7 +119,8 @@ details li b{color:var(--text)}
 /* ---- bottom sheet con calendario ---- */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
        opacity:0;pointer-events:none;transition:opacity .25s var(--ease);z-index:20}
-.sheet{position:fixed;left:50%;bottom:0;width:min(100%,480px);z-index:21;max-height:92vh;
+.sheet{position:fixed;left:50%;bottom:0;width:min(100%,480px);z-index:21;
+       max-height:calc(92vh - var(--safe-t));
        display:flex;flex-direction:column;background:#151517;
        border-radius:26px 26px 0 0;border-top:1px solid var(--hairline);
        transform:translate(-50%,101%);transition:transform .32s var(--ease);
@@ -152,6 +161,8 @@ body.sheet-open .sheet{transform:translate(-50%,0)}
      display:flex;gap:var(--sp-2);padding:6px;border-radius:var(--r-pill);
      background:rgba(28,28,30,.78);backdrop-filter:blur(24px) saturate(180%);
      border:1px solid var(--hairline)}
+.bar{transition:transform .25s var(--ease),opacity .25s var(--ease)}
+.bar.hide{transform:translate(-50%,120px);opacity:0;pointer-events:none}
 .bar button{padding:10px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600}
 .bar .primary{background:var(--accent);color:var(--accent-ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -528,6 +539,16 @@ function closeSheet(){
 }
 scrim.onclick=closeSheet;
 document.getElementById("btnWeek").onclick=openSheet;
+
+// la barra flotante se aparta al bajar: en móvil tapaba el último bloque de la sesión
+const barra=document.querySelector(".bar");
+let ultimaY=0;
+addEventListener("scroll",()=>{
+  const y=window.scrollY;
+  if(Math.abs(y-ultimaY)<8) return;
+  barra.classList.toggle("hide", y>ultimaY && y>90);
+  ultimaY=y;
+},{passive:true});
 
 function semanaHoy(){
   const t=new Date(), w=semanaDe(t);
