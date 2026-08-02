@@ -19,7 +19,7 @@
   --hairline:rgba(255,255,255,.10);
   --text:#fff; --text-2:rgba(235,235,245,.60); --text-3:rgba(235,235,245,.30);
   --accent:#B6FF2E; --accent-ink:#000; --accent-tint:rgba(182,255,46,.14);
-  --move:#FA114F; --stand:#22E1F0;
+  --move:#FA114F; --exercise:#A8FF35; --stand:#22E1F0;
   --r-card:22px; --r-inner:14px; --r-pill:999px;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;
@@ -113,6 +113,7 @@ summary{font-size:16px;font-weight:600;cursor:pointer;list-style:none;display:fl
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--text-2)}
 details[open] summary::after{content:"–"}
+details+.card{margin-top:var(--sp-4)}
 details ul{margin:var(--sp-3) 0 0 var(--sp-4);font-size:14px;color:var(--text-2)}
 details li{list-style:disc}
 details li+li{margin-top:6px}
@@ -155,9 +156,59 @@ body.sheet-open .sheet{transform:translate(-50%,0)}
          display:flex;align-items:center;gap:var(--sp-3)}
 .calfoot .info{flex:1;min-width:0}
 .calfoot .info b{display:block;font-size:17px;font-weight:700}
-.calfoot .btn{background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px;
-              padding:13px 20px;border-radius:var(--r-pill);white-space:nowrap}
-.calfoot .btn:active{transform:scale(.96)}
+.btn{background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px;
+     padding:13px 20px;border-radius:var(--r-pill);white-space:nowrap}
+.btn:active{transform:scale(.96)}
+
+/* ---- registro de sesiones ---- */
+.chev.ok{background:var(--accent);color:var(--accent-ink)}
+.mark{margin-top:var(--sp-4);text-align:center;font-weight:700;font-size:17px;padding:var(--sp-4);
+      background:var(--accent);color:var(--accent-ink)}
+/* ---- anillos y mini gráficas (design.md §4) ---- */
+.rings{display:flex;gap:var(--sp-5);align-items:center}
+.rings svg{width:124px;height:124px;flex:0 0 auto}
+.ring-track{stroke-opacity:.16}
+.ring-val{stroke-dasharray:9999;stroke-dashoffset:9999;   /* oculto hasta que el JS lo mida */
+          transition:stroke-dashoffset 900ms var(--ease)}
+.legend{display:grid;gap:var(--sp-3);min-width:0}
+.legend b{display:block;font-size:14px;font-weight:600}
+.legend .v{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.legend u{font-size:12px;font-weight:700;text-transform:uppercase;text-decoration:none}
+.bars{display:flex;align-items:flex-end;gap:2px;height:44px;margin-top:var(--sp-3)}
+.bars i{flex:1;border-radius:2px;min-height:2px}
+.axis{display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);margin-top:6px}
+.dosgraf{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin-top:var(--sp-3)}
+.dosgraf .card{margin-top:0;min-width:0}
+.dosgraf .meta{font-size:19px;font-weight:700;color:var(--text);margin-top:2px}
+.dosgraf u{font-size:12px;font-weight:700;text-transform:uppercase;text-decoration:none;color:var(--text-2)}
+.estimado{font-size:11px;color:var(--text-2);margin-top:var(--sp-3)}
+
+.acciones{display:flex;align-items:center;gap:var(--sp-4);margin-top:var(--sp-4)}
+.ok{color:var(--accent)}
+.ok .tiny{color:var(--text-2)}
+input[type=email]{width:100%;margin:var(--sp-3) 0;padding:13px var(--sp-3);font:inherit;color:var(--text);
+     background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--r-inner)}
+input[type=email]::placeholder{color:var(--text-3)}
+.linkbtn{color:var(--accent);font-weight:600;display:inline}
+.reg{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) 0}
+.reg+.reg{border-top:1px solid var(--hairline);margin-top:var(--sp-1)}
+.campo{display:flex;flex-direction:column;font-size:17px;font-weight:600}
+.campo .tiny{font-weight:400;margin-top:2px}
+/* stepper: input de texto con inputmode numérico, así ni escritorio ni iOS
+   dibujan sus propias flechas. Los ± reusan .iconbtn */
+.stepper{display:flex;align-items:center;gap:var(--sp-2);flex:0 0 auto}
+.stepper input{width:66px;padding:10px 0;text-align:center;font:inherit;font-weight:700;font-size:17px;
+     color:var(--text);background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--r-inner)}
+.stepper input::placeholder{color:var(--text-3);font-weight:400}
+/* escala de esfuerzo percibido (Borg CR10 anclada al talk test) */
+.rpe{margin-top:var(--sp-3);border-radius:var(--r-inner);overflow:hidden}
+.rpe button{display:block;width:100%;padding:11px var(--sp-3);background:var(--surface-2)}
+.rpe button+button{border-top:1px solid var(--hairline)}
+.rpe b{display:block;font-size:16px;font-weight:700}
+.rpe span{font-size:13px;color:var(--text-2)}
+.rpe .on{background:var(--accent-tint)}
+.rpe .on b{color:var(--accent)}
+.rpe .on span{color:var(--text)}
 
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));z-index:10;
      display:flex;gap:var(--sp-2);padding:6px;border-radius:var(--r-pill);
@@ -207,6 +258,16 @@ const USO={"6.0":"Caminata inclinada 8–12%","6.5":"Caminata inclinada fuerte",
            "7.5":"Trote base fase 0","8.0":"Trote base fase 1","8.5":"Rodaje fácil fase 2","9.0":"Rodaje fase 3",
            "9.5":"Rodaje medio / test","10.0":"Umbral","10.5":"Series","11.0":"Series cortas","11.5":"Rectas",
            "12.0":"Meta a largo plazo"};
+
+/* Esfuerzo percibido: Borg CR10 anclada al talk test, que es como se usa en running.
+   Cinco niveles en vez de diez porque nadie distingue de verdad un 6 de un 7; se guarda
+   el valor par representativo, así la columna sigue siendo 1-10. */
+const RPE=[
+ {v:2, n:"Muy suave",  d:"Conversación completa, sin esfuerzo"},
+ {v:4, n:"Cómodo",     d:"Frases largas, ya respiras más fuerte"},
+ {v:6, n:"Exigente",   d:"Solo frases cortas. El ritmo de la caminata inclinada"},
+ {v:8, n:"Duro",       d:"Una o dos palabras seguidas, no más"},
+ {v:10,n:"Al límite",  d:"No puedes hablar. Solo en los tests"}];
 
 const PHASES=[
  {n:"Fase 0 · Agosto", goal:"Mecánica y blindaje tibial"},
@@ -362,6 +423,337 @@ const duracion=raw=>{
 };
 const icono=(raw,i)=> i===0 ? "tread" : (/caminata|hecha|sesión ya/i.test(raw) ? "walk" : "run");
 
+/* ================== métricas derivadas del plan ==================
+   Todo sale de la prescripción, no de sensores: marcar una sesión acredita lo previsto
+   completo. Por eso las pantallas que las usan dicen "estimado".
+   Las constantes están aquí arriba y no metidas en la fórmula porque son suposiciones:
+   el parser da velocidad exacta en las series y en los tramos continuos con número,
+   pero estos casos del plan no la traen. */
+const KG=80;            // peso de referencia para las calorías
+const V_CUESTA=6.25;    // caminata inclinada: el plan dice 6.0–6.5 (13 tramos)
+const V_SUAVE=8.0;      // "20' suaves", sin velocidad explícita (4 tramos)
+const V_RECTA=10.0;     // rectas sin velocidad explícita (3 tramos)
+const V_TEST=9.0;       // los 2 tests traen distancia pero no tiempo
+const CAD_CAMINA=115;   // cadencia caminando; la de trote sale de lo anotado, o del objetivo
+const CAD_TROTE=172;    // objetivo del plan, se usa mientras no anotes la tuya
+
+// MET del compendio de actividad física. Corriendo entre 7.5 y 12 km/h el MET se aproxima
+// bien al propio número de km/h; la caminata inclinada al 8–12% ronda 8.0.
+const metDe=(kmh,cuesta)=> cuesta ? 8.0 : kmh>=7.5 ? kmh : 5.0;
+const v1=v=>+String(v).split("-")[0];                     // "8.5-9.0" -> 8.5
+
+function metricas(raw,cadencia){
+  const cadTrote=cadencia||CAD_TROTE;
+  const t={min:0,trote:0,km:0,kcal:0,pasos:0};
+  const add=(m,kmh,cuesta,esTrote)=>{
+    if(!(m>0)) return;
+    t.min+=m;
+    if(esTrote) t.trote+=m;
+    t.km  += m/60*kmh;
+    t.kcal+= metDe(kmh,cuesta)*3.5*KG/200*m;
+    t.pasos+= m*(esTrote?cadTrote:CAD_CAMINA);
+  };
+  for(const p of traducir(raw).pasos){
+    if(p.tipo==="hecha") return null;                     // no hay nada que ejecutar
+    else if(p.tipo==="cuesta")   add(p.min, V_CUESTA, !p.suave, false);
+    else if(p.tipo==="continuo") add(p.min, p.vel?v1(p.vel):V_SUAVE, false, true);
+    else if(p.tipo==="rectas"){
+      add(p.n*p.seg/60, p.vel?v1(p.vel):V_RECTA, false, true);
+      add(p.n, 6.0, false, false);                        // el minuto de caminata entre rectas
+    }
+    else if(p.tipo==="test")     add(+p.km/V_TEST*60, V_TEST, false, true);
+    else if(p.tipo==="series"){
+      const {on,off}=p, v=v1(on.vel);
+      // "5 x (800 m a 10.5)" da distancia, no minutos: el tiempo sale de la velocidad
+      if(/ m$/.test(on.cuanto)) add(p.n*(parseInt(on.cuanto,10)/1000)/v*60, v, false, true);
+      else                      add(p.n*(on.min||0), v, false, true);
+      if(off) add(p.n*(off.min||0), v1(off.vel), false, false);
+    }
+  }
+  add(5,6.0,false,false); add(3,6.0,false,false);         // calentamiento y enfriamiento
+  return t;
+}
+
+// suma las tres sesiones de unas semanas, separando lo hecho de lo previsto.
+// Las dos que el plan da por hechas no tienen prescripción de la que sacar km ni kcal,
+// pero sí cuentan como sesión: si no, marcarlas no movería ningún anillo.
+const CLAVES=["min","trote","km","kcal","pasos"];
+function agregado(semanas){
+  const cero=()=>({min:0,trote:0,km:0,kcal:0,pasos:0,sesiones:0});
+  const hecho=cero(), previsto=cero();
+  for(const w of semanas) w.s.forEach((s,i)=>{
+    const m=metricas(s.raw, datos(w.n,i).cadencia);
+    previsto.sesiones++;
+    if(m) for(const k of CLAVES) previsto[k]+=m[k];
+    if(estaHecha(w.n,i)){
+      hecho.sesiones++;
+      if(m) for(const k of CLAVES) hecho[k]+=m[k];
+    }
+  });
+  return {hecho,previsto};
+}
+
+// Constancia: solo cuentan las sesiones cuyo día ya pasó. Sin esto, el lunes arrancas
+// con un 0% porque el viernes y el sábado de esta semana ya contarían como fallados.
+const DIA_TOPE=[3,5,6];                                   // miércoles, viernes, sábado
+function constancia(){
+  const hoy=semanaHoy(), dow=new Date().getDay()||7;      // domingo 0 -> 7
+  let toca=0, hechas=0;
+  for(const w of WEEKS) w.s.forEach((s,i)=>{
+    if(w.n>hoy || (w.n===hoy && dow<=DIA_TOPE[i])) return;
+    toca++;
+    if(estaHecha(w.n,i)) hechas++;
+  });
+  return {toca,hechas};
+}
+
+/* ================== registro de sesiones (Supabase) ==================
+   Con SB_URL/SB_KEY vacíos la app funciona exactamente igual, solo sin registro:
+   así el plan se puede consultar aunque Supabase esté caído o sin configurar. */
+const SB_URL="https://zyvvlqdfllttxdubnmzy.supabase.co";
+const SB_KEY="sb_publishable_yEuL_EE2wBQEk0Q6wPxa6A_ljoRUgn0";   // pública por diseño. Nunca la service_role.
+
+let sb=null, sesion=null, hechas=new Map();      // "semana-dia" -> fila de la tabla
+let editando=null;                               // clave de la sesión con el formulario abierto
+const clave=(w,i)=>`${w}-${i}`;
+const estaHecha=(w,i)=>hechas.has(clave(w,i));   // "hecha" ya nombra un local en viewSession
+const datos=(w,i)=>hechas.get(clave(w,i))||{};
+// un esfuerzo impar guardado antes (o desde otro sitio) cae al nivel más cercano
+const nivelRPE=e=>e==null?null:RPE.reduce((a,b)=>Math.abs(b.v-e)<=Math.abs(a.v-e)?b:a).v;
+
+async function initSupabase(){
+  if(!SB_URL||!SB_KEY) return;
+  try{
+    const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    sb=createClient(SB_URL,SB_KEY);
+    // dispara al arrancar, al volver del magic link y al cerrar sesión
+    sb.auth.onAuthStateChange((_,s)=>{ sesion=s; cargar() });
+  }catch(e){ console.warn("Supabase no disponible, la app sigue en modo consulta:",e.message) }
+}
+
+async function cargar(){
+  if(!sesion){ hechas.clear(); render(); return }
+  // select("*") y no una lista de columnas: así la app sigue leyendo aunque la tabla
+  // vaya por delante o por detrás del HTML publicado
+  const {data,error}=await sb.from("sesiones").select("*");
+  if(error) return console.warn("no se pudo leer el registro:",error.message);
+  hechas=new Map(data.map(r=>[clave(r.semana,r.dia),r]));
+  render();
+}
+
+async function marcar(w,i){
+  const k=clave(w,i), previo=hechas.get(k), tenia=hechas.has(k);
+  tenia ? hechas.delete(k) : hechas.set(k,{});  // optimista: en la caminadora no se espera a la red
+  editando = tenia ? null : k;                  // al marcarla, el formulario se abre solo
+  render();
+  const {data,error}= tenia
+    ? await sb.from("sesiones").delete().eq("semana",w).eq("dia",i)
+    : await sb.from("sesiones").insert({semana:w,dia:i}).select().single();
+  if(error){                                     // deshacer, que la pantalla no mienta
+    tenia ? hechas.set(k,previo) : hechas.delete(k);
+    editando=null;
+    render();
+    return alert("No se pudo guardar: "+error.message);
+  }
+  if(!tenia){ hechas.set(k,data); render() }     // la fila real trae la fecha que pone la base
+}
+
+// sin render() al guardar: volver a pintar aquí le quitaría el foco al campo mientras escribes
+async function anota(w,i,campo,valor){
+  const fila=hechas.get(clave(w,i));
+  if(!fila) return;
+  const antes=fila[campo];
+  fila[campo]=valor;
+  const {error}=await sb.from("sesiones").update({[campo]:valor}).eq("semana",w).eq("dia",i);
+  if(error){ fila[campo]=antes; render(); alert("No se pudo guardar: "+error.message) }
+}
+
+const diaMes=f=>`${+f.slice(8)} ${MESC[+f.slice(5,7)-1]}`;   // "2026-08-02" -> "2 ago"
+
+/* ================== anillos y barras ==================
+   SVG y no conic-gradient: es lo único que da punta redondeada y degradado a lo largo
+   del arco (design.md §4). El id de cada degradado lleva sufijo porque dos SVG en el
+   mismo documento con #g-0 repetido harían que el segundo apunte al primero. */
+const RADIOS=[42,29,16];
+
+function anillos(id,datos){                                 // datos: [{n,v,de,unid,color}, ...]
+  const svg=`<svg viewBox="0 0 100 100" role="img" aria-label="${
+      datos.map(d=>`${d.n} ${Math.round(d.v/d.de*100)}%`).join(", ")}">
+    <defs>${datos.map((d,k)=>`<linearGradient id="g-${id}-${k}" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="${d.c0}"/><stop offset="1" stop-color="${d.c1}"/>
+    </linearGradient>`).join("")}</defs>
+    <g transform="rotate(-90 50 50)" fill="none" stroke-width="11" stroke-linecap="round">
+      ${datos.map((d,k)=>`<circle class="ring-track" r="${RADIOS[k]}" cx="50" cy="50" stroke="${d.c1}"/>`).join("")}
+      ${datos.map((d,k)=>`<circle class="ring-val" r="${RADIOS[k]}" cx="50" cy="50"
+         stroke="url(#g-${id}-${k})" data-pct="${d.de?Math.min(100,d.v/d.de*100):0}"/>`).join("")}
+    </g></svg>`;
+  const leyenda=datos.map(d=>`<div><b>${d.n}</b>
+    <span class="v" style="color:${d.c1}">${d.txt}</span></div>`).join("");
+  return `<div class="rings">${svg}<div class="legend">${leyenda}</div></div>`;
+}
+
+// La demo usa IntersectionObserver, pero aquí render() reemplaza el innerHTML entero y el
+// observer se quedaría colgado de nodos muertos.
+// Tampoco vale requestAnimationFrame para aplicar el valor final: en una pestaña oculta
+// no se ejecuta nunca, y los anillos se quedarían vacíos al volver a la app. El valor va
+// síncrono y la animación se consigue forzando un reflow entre el inicio y el final.
+function pintaAnillos(){
+  app.querySelectorAll(".ring-val").forEach(c=>{
+    const L=c.getTotalLength();
+    c.style.transition="none";
+    c.style.strokeDasharray=L;
+    c.style.strokeDashoffset=L;
+    void c.getBoundingClientRect();          // sin este reflow el navegador colapsa
+    c.style.transition="";                   // los dos valores en uno y no hay animación
+    c.style.strokeDashoffset=L*(1-Math.min(100,+c.dataset.pct||0)/100);
+  });
+}
+
+// barras de lo hecho: lo no hecho se queda tenue, que es lo que comunica "todavía no"
+function barras(titulo,unidad,serie,color,ejes){
+  const tope=Math.max(...serie.map(b=>b.v),1);
+  const total=serie.reduce((a,b)=>a+(b.on?b.v:0),0);
+  return `<section class="card">
+    <h3>${titulo}</h3>
+    <p class="meta">${total>=100?Math.round(total):total.toFixed(1)}<u> ${unidad}</u></p>
+    <div class="bars">${serie.map(b=>
+      `<i style="height:${Math.max(2,b.v/tope*44)}px;background:${color};opacity:${b.on?.9:.15}"></i>`).join("")}</div>
+    <div class="axis">${ejes.map(e=>`<span>${e}</span>`).join("")}</div>
+  </section>`;
+}
+
+/* --- inicio: progreso del plan entero --- */
+function bloqueInicio(){
+  if(!sesion) return "";
+  const hoy=semanaHoy();
+  const {hecho,previsto}=agregado(WEEKS);
+  const sem=agregado(WEEKS.filter(w=>w.n===hoy)).hecho.sesiones;
+  const {toca:tocaban,hechas:hechasYa}=constancia();
+
+  const serie=WEEKS.map(w=>{
+    const a=agregado([w]).hecho;
+    return {km:a.km, pasos:a.pasos, on:a.sesiones>0};
+  });
+
+  return `<section class="card">
+    ${anillos("plan",[
+      {n:"Plan",       v:hecho.sesiones, de:previsto.sesiones, c0:"#FF2D6F", c1:"var(--move)",
+       txt:`${hecho.sesiones}/${previsto.sesiones}<u> sesiones</u>`},
+      {n:"Esta semana",v:sem, de:3, c0:"#D0FF3A", c1:"var(--exercise)",
+       txt:`${sem}/3<u> hechas</u>`},
+      {n:"Constancia", v:hechasYa, de:tocaban, c0:"#5BF7FF", c1:"var(--stand)",
+       txt:tocaban?`${Math.round(hechasYa/tocaban*100)}<u> %</u>`:`—<u> aún no toca</u>`}])}
+    ${tocaban?`<p class="estimado">Constancia: has hecho ${hechasYa} de las ${tocaban} sesiones
+      cuyo día ya pasó. Las de esta semana que todavía no llegan no cuentan en contra.</p>`:""}
+  </section>
+  <div class="dosgraf">
+    ${barras("Distancia","km",serie.map(s=>({v:s.km,on:s.on})),"var(--data-blue,#0A84FF)",["S1","S12","S23"])}
+    ${barras("Pasos","mil",serie.map(s=>({v:s.pasos/1000,on:s.on})),"var(--data-purple,#BF5AF2)",["S1","S12","S23"])}
+  </div>
+  <p class="estimado">Distancia y pasos son estimaciones del plan, no medidas: salen de la velocidad
+    prescrita y de tu cadencia anotada. Una barra por semana; las vacías aún no están hechas.</p>`;
+}
+
+/* --- semana: el trío de Apple, con Trote en el hueco de "De pie" --- */
+function bloqueSemana(w){
+  if(!sesion) return "";
+  const {hecho,previsto}=agregado([w]);
+  const serie=w.s.map((s,i)=>{
+    const m=metricas(s.raw, datos(w.n,i).cadencia);
+    return {km:m?m.km:0, pasos:m?m.pasos:0, on:estaHecha(w.n,i)};
+  });
+  const r=(a,b)=>`${Math.round(a)}/${Math.round(b)}`;
+
+  return `<section class="card">
+    ${anillos("sem",[
+      {n:"Movimiento",v:hecho.kcal, de:previsto.kcal, c0:"#FF2D6F", c1:"var(--move)",
+       txt:`${r(hecho.kcal,previsto.kcal)}<u> kcal</u>`},
+      {n:"Ejercicio", v:hecho.min,  de:previsto.min,  c0:"#D0FF3A", c1:"var(--exercise)",
+       txt:`${r(hecho.min,previsto.min)}<u> min</u>`},
+      {n:"Trote",     v:hecho.trote,de:previsto.trote,c0:"#5BF7FF", c1:"var(--stand)",
+       txt:previsto.trote?`${r(hecho.trote,previsto.trote)}<u> min</u>`:`—<u> sin trote</u>`}])}
+  </section>
+  <div class="dosgraf">
+    ${barras("Distancia","km",serie.map(s=>({v:s.km,on:s.on})),"var(--data-blue,#0A84FF)",["Mar","Vie","Sáb"])}
+    ${barras("Pasos","mil",serie.map(s=>({v:s.pasos/1000,on:s.on})),"var(--data-purple,#BF5AF2)",["Mar","Vie","Sáb"])}
+  </div>
+  <p class="estimado">Cifras estimadas del plan. Marcar una sesión acredita lo prescrito completo.</p>`;
+}
+
+function formulario(n,i){
+  const reg=datos(n,i);
+  return `<div class="card">
+    <p class="eyebrow">Cómo fue</p>
+    <div class="reg">
+      <span class="campo">Cadencia<span class="tiny">Un pie, 30 s × 4</span></span>
+      <span class="stepper">
+        <button class="iconbtn" id="cadMenos" aria-label="Bajar cadencia">−</button>
+        <input type="text" id="cad" inputmode="numeric" placeholder="—" aria-label="Cadencia en pasos por minuto"
+               value="${reg.cadencia??""}">
+        <button class="iconbtn" id="cadMas" aria-label="Subir cadencia">+</button>
+      </span>
+    </div>
+    <div class="reg" style="display:block">
+      <span class="campo">Esfuerzo<span class="tiny">¿Cuánto podías hablar mientras lo hacías?</span></span>
+      <div class="rpe">
+        ${RPE.map(r=>`<button data-rpe="${r.v}" class="${nivelRPE(reg.esfuerzo)===r.v?"on":""}">
+          <b>${r.n}</b><span>${r.d}</span></button>`).join("")}
+      </div>
+    </div>
+    ${reg.cadencia&&reg.cadencia<165
+      ? '<div class="note">Por debajo de 165 estás arrastrando el paso. Metrónomo a 172 la próxima.</div>' : ""}
+    <div class="acciones">
+      <button class="btn" id="listo">Listo</button>
+      <button class="linkbtn" id="deshacer">No la hice, deshacer</button>
+    </div>
+  </div>`;
+}
+
+// "resumen" a secas ya nombra la línea de la lista semanal; pisarlo hacía que la lista
+// imprimiera este HTML como texto
+function tarjetaResumen(n,i){
+  const reg=datos(n,i), r=RPE.find(x=>x.v===nivelRPE(reg.esfuerzo));
+  return `<div class="card">
+    <div class="reg" style="padding-top:0">
+      <span class="campo ok">✓ Sesión hecha${reg.fecha?`<span class="tiny">${diaMes(reg.fecha)}</span>`:""}</span>
+      <button class="linkbtn" id="editar">Editar</button>
+    </div>
+    <div class="set">
+      <div class="${reg.cadencia?"on":"off"}"><span class="what">Cadencia</span>
+        <span class="how">${reg.cadencia?reg.cadencia+" pasos/min":"sin anotar"}</span></div>
+      <div class="${r?"on":"off"}"><span class="what">Esfuerzo</span>
+        <span class="how">${r?r.n:"sin anotar"}</span></div>
+    </div>
+  </div>`;
+}
+
+function bloqueCuenta(){
+  if(!sb) return "";
+  if(sesion) return `<p class="tiny" style="margin-top:var(--sp-5)">Progreso sincronizado ·
+    ${esc(sesion.user.email)} · <button class="linkbtn" id="salir">cerrar sesión</button></p>`;
+  return `<div class="card">
+    <p class="eyebrow">Guarda tu progreso</p>
+    <p class="meta" style="margin-top:6px">Te mando un enlace al correo. Una vez por dispositivo y ya no vuelve a preguntarte.</p>
+    <input type="email" id="mail" inputmode="email" autocomplete="email" placeholder="tu@correo.com">
+    <button class="btn" id="entrar">Enviar enlace</button>
+  </div>`;
+}
+
+function cableaCuenta(){
+  const salir=app.querySelector("#salir");
+  if(salir) salir.onclick=()=>sb.auth.signOut();
+  const entrar=app.querySelector("#entrar");
+  if(entrar) entrar.onclick=async()=>{
+    const email=app.querySelector("#mail").value.trim();
+    if(!email) return;
+    entrar.textContent="Enviando…";
+    const {error}=await sb.auth.signInWithOtp({email,
+      options:{emailRedirectTo:location.origin+location.pathname}});
+    entrar.textContent = error ? "Error, reintentar" : "Revisa tu correo";
+    if(error) console.warn(error.message);
+  };
+}
+
 /* ================== vistas ================== */
 const app=document.getElementById("app");
 let cur={week:null,sess:null};
@@ -372,14 +764,10 @@ function viewHome(){
     <div class="head"><div style="flex:1">
       <p class="eyebrow">Plan de carrera · ago 2026 – ene 2027</p>
       <h1>Hola Carlos</h1>
-      <p class="meta">22 semanas para llegar a los 5K sin que la tibia te lo cobre.</p>
+      <p class="meta">${WEEKS.length} semanas para llegar a los 5K sin que la tibia te lo cobre.</p>
     </div></div>
 
-    <div class="pills" style="margin-bottom:var(--sp-4)">
-      <span class="pill pill--accent">22 semanas</span>
-      <span class="pill">1 ago 2026 – 2 ene 2027</span>
-      <span class="pill">80 → 75 kg</span>
-    </div>
+    ${bloqueInicio()}
 
     <button class="card card--action card--tap" id="goWeek">
       <div class="srow">
@@ -396,15 +784,7 @@ function viewHome(){
     <div class="card">
       <p class="eyebrow">El objetivo</p>
       <h2 style="margin-top:6px">5K continuos a 6:15–6:40 min/km el 31 de diciembre</h2>
-      <p class="meta" style="margin-top:8px">El 5:00 min/km es meta de 2027, no de este plan. Con periostitis
-        recurrente el factor limitante es el hueso, no el pulmón, y el hueso remodela en ciclos de 4 a 12 semanas
-        sin importar las ganas que tengas. Esto está diseñado para que en enero sigas corriendo.</p>
-      <div class="set">
-        <div class="off"><span class="what">Semana 14 · nov</span><span class="how">Test de 2 km cerca de 7:00 min/km</span></div>
-        <div class="on"><span class="what">31 dic 2026</span><span class="how">5K a 6:15–6:40 + series de 1000 m a 5:30</span></div>
-        <div class="off"><span class="what">Primavera 2027</span><span class="how">5K a 5:30 min/km</span></div>
-        <div class="off"><span class="what">Finales 2027</span><span class="how">5K a 5:00 min/km</span></div>
-      </div>
+      <p class="meta" style="margin-top:8px">El 5:00 llega en 2027. Aquí manda el hueso, no el pulmón.</p>
     </div>
 
     <div class="card">
@@ -415,13 +795,14 @@ function viewHome(){
         <div class="off"><span class="what">Sábado</span><span class="how">Base o rodaje · 30–50 min</span></div>
         <div class="off"><span class="what">3 ×/semana</span><span class="how">Circuito antiperiostitis · 8 min</span></div>
       </div>
-      <div class="note">Si esta semana solo puedes una sesión, haz la del <b>viernes</b>. Y si vienes fundido
-        del gimnasio, el día opcional se convierte en caminata inclinada sin culpa.</div>
+      <div class="note">Si solo puedes una sesión, haz la del <b>viernes</b>.</div>
     </div>
 
-    <div class="card">
-      <p class="eyebrow">Qué significa cada velocidad</p>
-      <p class="meta" style="margin-top:6px">La caminadora va en km/h, el pace en min/km. Es la misma cosa vista al revés.</p>
+    <p class="eyebrow" style="margin:var(--sp-8) 0 calc(var(--sp-2) * -1)">Referencia</p>
+
+    <details>
+      <summary>Tabla de velocidades</summary>
+      <p class="tiny" style="margin-top:var(--sp-3)">La caminadora va en km/h, el pace en min/km. Es la misma cosa vista al revés.</p>
       <div class="set">
         ${Object.keys(PACE).map(v=>`<div class="${v==="12.0"?"on":"off"}">
           <span class="what">${v} km/h · ${PACE[v]}</span>
@@ -429,7 +810,19 @@ function viewHome(){
       </div>
       <div class="note">Inclinación <b>1%</b> en todos los trotes y rodajes: acorta la zancada y reduce el
         frenado del talón, que es el gesto que castiga la tibia.</div>
-    </div>
+    </details>
+
+    <details>
+      <summary>Hasta dónde llega esto</summary>
+      <div class="set">
+        <div class="off"><span class="what">Semana 14 · nov</span><span class="how">Test de 2 km cerca de 7:00 min/km</span></div>
+        <div class="on"><span class="what">31 dic 2026</span><span class="how">5K a 6:15–6:40 + series de 1000 m a 5:30</span></div>
+        <div class="off"><span class="what">Primavera 2027</span><span class="how">5K a 5:30 min/km</span></div>
+        <div class="off"><span class="what">Finales 2027</span><span class="how">5K a 5:00 min/km</span></div>
+      </div>
+      <p class="tiny" style="margin-top:var(--sp-3)">Con periostitis recurrente el hueso remodela en ciclos de 4 a 12 semanas
+        sin importar las ganas que tengas. El plan está hecho para que en enero sigas corriendo.</p>
+    </details>
 
     <details>
       <summary>Las 3 reglas que evitan que lo dejes</summary>
@@ -467,8 +860,12 @@ function viewHome(){
         <li><b>Revisa los tenis:</b> más de 600–800 km o más de un año, cámbialos.</li>
       </ul>
       <p class="tiny" style="margin-top:var(--sp-3)">Dos semanas de bici te cuestan casi nada. Una fractura por estrés te cuesta tres meses.</p>
-    </details>`;
+    </details>
+
+    ${bloqueCuenta()}`;
   app.querySelector("#goWeek").onclick=()=>go(w.n);
+  cableaCuenta();
+  pintaAnillos();
 }
 
 function viewWeek(n){
@@ -486,6 +883,7 @@ function viewWeek(n){
       ${w.s.some(s=>/TEST/.test(s.raw))?'<span class="pill pill--warn">Semana de test</span>':""}
       <span class="pill">${esc(ph.goal)}</span>
     </div>
+    ${bloqueSemana(w)}
     ${w.s.map((s,i)=>{const dur=duracion(s.raw);return `
       <button class="card card--action card--tap" data-s="${i}">
         <div class="srow">
@@ -495,13 +893,14 @@ function viewWeek(n){
             <span class="name">${esc(resumen(s.raw))}</span>
             ${dur?`<span class="sub">≈ ${dur} min en total</span>`:""}
           </span>
-          <span class="chev">›</span>
+          <span class="chev${estaHecha(w.n,i)?" ok":""}">${estaHecha(w.n,i)?"✓":"›"}</span>
         </div>
       </button>`}).join("")}
     <p class="tiny" style="margin-top:var(--sp-4)">
       Si esta semana solo puedes una, haz la del viernes. Circuito antiperiostitis 3 ×/semana tras pesas.</p>`;
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>go(n,+b.dataset.s));
   app.querySelector("#home").onclick=()=>go(null);
+  pintaAnillos();
 }
 
 function viewSession(n,i){
@@ -577,17 +976,53 @@ function viewSession(n,i){
         la fractura por estrés, en un punto que tapas con la yema del dedo.</p>
     </details>
 
+    ${!sesion ? ""
+      : !estaHecha(n,i) ? `<button class="card card--tap mark" id="marcar">Marcar como hecha</button>`
+      : editando===clave(n,i) ? formulario(n,i) : tarjetaResumen(n,i)}
+
     <p class="tiny" style="margin-top:var(--sp-4)">Notación original del plan: ${esc(s.raw)}</p>`;
 
   const b=document.getElementById("back");
   if(b) b.onclick=()=>history.back();
+  const m=app.querySelector("#marcar");
+  if(m) m.onclick=()=>marcar(n,i);
+
+  const cad=app.querySelector("#cad");
+  if(cad){
+    const guarda=v=>{ cad.value=v??""; anota(n,i,"cadencia",v) };
+    const paso=k=>()=>guarda(Math.min(220,Math.max(100,(parseInt(cad.value,10)||170)+k)));
+    app.querySelector("#cadMenos").onclick=paso(-2);
+    app.querySelector("#cadMas").onclick=paso(2);
+    cad.onchange=()=>{
+      if(!cad.value.trim()) return guarda(null);
+      const v=parseInt(cad.value,10);
+      // fuera de rango se descarta en vez de guardarse: la restricción de la tabla lo
+      // rechazaría igual, pero así no hay ida y vuelta ni alerta
+      if(isNaN(v)||v<100||v>220) return cad.value=datos(n,i).cadencia??"";
+      guarda(v);
+    };
+  }
+  app.querySelectorAll("[data-rpe]").forEach(b=>b.onclick=()=>{
+    const v=+b.dataset.rpe, actual=nivelRPE(datos(n,i).esfuerzo);
+    anota(n,i,"esfuerzo", actual===v ? null : v);   // volver a tocar el nivel elegido lo quita
+    render();
+  });
+
+  const listo=app.querySelector("#listo");
+  if(listo) listo.onclick=()=>{ editando=null; render() };
+  const editar=app.querySelector("#editar");
+  if(editar) editar.onclick=()=>{ editando=clave(n,i); render() };
+  const deshacer=app.querySelector("#deshacer");
+  if(deshacer) deshacer.onclick=()=>marcar(n,i);    // marcar() alterna: si está hecha, borra la fila
 }
 
 /* ================== navegación ================== */
 const HOME={week:null,sess:null};                        // week null = pantalla de bienvenida
+// sin scrollTo: render() también se usa para repintar en sitio (marcar, anotar, cargar
+// el registro) y subir al principio en esos casos te saca de donde estabas mirando.
+// Sube quien navega: go() y popstate.
 function render(){
   cur.week===null ? viewHome() : cur.sess===null ? viewWeek(cur.week) : viewSession(cur.week,cur.sess);
-  window.scrollTo(0,0);
 }
 function fromHash(){
   const m=location.hash.match(/^#s(\d+)(?:-(\d))?$/);
@@ -595,11 +1030,12 @@ function fromHash(){
 }
 function go(week,sess=null,push=true){
   cur={week,sess};
+  editando=null;                    // al entrar a una sesión siempre se ve el resumen, no el formulario
   if(push) history.pushState(cur,"", week===null ? location.pathname : `#s${week}${sess!==null?"-"+sess:""}`);
-  closeSheet(); render();
+  closeSheet(); render(); scrollTo(0,0);
 }
 // la entrada inicial del historial no lleva state: sin el fallback a HOME, el back se queda en blanco
-addEventListener("popstate",e=>{ cur=e.state||fromHash()||HOME; closeSheet(); render() });
+addEventListener("popstate",e=>{ cur=e.state||fromHash()||HOME; closeSheet(); render(); scrollTo(0,0) });
 
 /* ================== calendario ================== */
 const sheet=document.getElementById("sheet"), scrim=document.getElementById("scrim");
@@ -608,7 +1044,10 @@ const info=document.getElementById("calInfo"), btnGo=document.getElementById("ca
 const PRIMERO={y:2026,m:7}, ULTIMO={y:2027,m:0};        // agosto 2026 – enero 2027
 let mesVista={...PRIMERO}, selSemana=1;
 
-const semanaDe=fecha=>WEEKS.find(w=>fecha>=d(w.from)&&fecha<=d(w.to));
+// comparar por fecha en texto y no por Date: con d() anclado al mediodía, cualquier
+// hora posterior a las 12:00 del último día de la semana se salía del rango
+const iso=f=>`${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,"0")}-${String(f.getDate()).padStart(2,"0")}`;
+const semanaDe=f=>{ const s=iso(f); return WEEKS.find(w=>s>=w.from&&s<=w.to) };
 const mismoDia=(a,b)=>a.toDateString()===b.toDateString();
 
 function pintaCal(){
@@ -673,7 +1112,7 @@ addEventListener("scroll",()=>{
 
 function semanaHoy(){
   const t=new Date(), w=semanaDe(t);
-  return w ? w.n : (t<d(WEEKS[0].from) ? 1 : WEEKS[WEEKS.length-1].n);
+  return w ? w.n : (iso(t)<WEEKS[0].from ? 1 : WEEKS[WEEKS.length-1].n);
 }
 document.getElementById("btnToday").onclick=()=>go(semanaHoy());
 
@@ -681,12 +1120,29 @@ document.getElementById("btnToday").onclick=()=>go(semanaHoy());
 // sin almacenamiento: el enlace directo manda, si no, bienvenida
 const inicial=fromHash()||HOME;
 go(inicial.week, inicial.sess, false);
+initSupabase();
 
 // comprobaciones: ninguna sesión sin traducir, ninguna velocidad sin explicación
 WEEKS.forEach(w=>w.s.forEach((s,i)=>{
   if(!traducir(s.raw).ok) console.warn("sin traducir:", w.n, i, s.raw);
 }));
 Object.keys(PACE).forEach(v=>{ if(!USO[v]) console.warn("velocidad sin uso:", v) });
+// a las 23:59 del último día, la semana debe seguir siendo la suya
+WEEKS.forEach(w=>{
+  if(semanaDe(new Date(w.to+"T23:59:59"))?.n!==w.n) console.warn("semana mal resuelta al cierre:", w.n);
+});
+// resumen() da texto plano para la lista semanal: si devuelve etiquetas, otra función le pisó el nombre
+WEEKS.forEach(w=>w.s.forEach(s=>{
+  if(/[<>]/.test(resumen(s.raw))) console.warn("resumen() devuelve HTML, ¿nombre duplicado?", s.raw);
+}));
+// métricas: toda sesión ejecutable mueve km y kcal; el trote solo es 0 si es puro caminar
+WEEKS.forEach(w=>w.s.forEach((s,i)=>{
+  const m=metricas(s.raw);
+  if(!m) return;                                   // las dos "hecha" de la semana 1
+  if(!(m.km>0&&m.kcal>0&&m.min>0)) console.warn("métricas en cero:", w.n, i, s.raw);
+  const soloCamina=traducir(s.raw).pasos.every(p=>p.tipo==="cuesta");
+  if(soloCamina!==(m.trote===0)) console.warn("trote mal contado:", w.n, i, s.raw, m.trote);
+}));
 </script>
 </body>
 </html>
