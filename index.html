@@ -202,6 +202,12 @@ body.sheet-open .sheet{transform:translate(-50%,0)}
 const PACE={"6.0":"10:00","6.5":"9:14","7.0":"8:34","7.5":"8:00","8.0":"7:30","8.5":"7:03",
             "9.0":"6:40","9.5":"6:19","10.0":"6:00","10.5":"5:43","11.0":"5:27","11.5":"5:13","12.0":"5:00"};
 
+// para qué sirve cada velocidad; mismas claves que PACE (se comprueba al arrancar)
+const USO={"6.0":"Caminata inclinada 8–12%","6.5":"Caminata inclinada fuerte","7.0":"Recuperación entre bloques",
+           "7.5":"Trote base fase 0","8.0":"Trote base fase 1","8.5":"Rodaje fácil fase 2","9.0":"Rodaje fase 3",
+           "9.5":"Rodaje medio / test","10.0":"Umbral","10.5":"Series","11.0":"Series cortas","11.5":"Rectas",
+           "12.0":"Meta a largo plazo"};
+
 const PHASES=[
  {n:"Fase 0 · Agosto", goal:"Mecánica y blindaje tibial"},
  {n:"Fase 1 · Septiembre", goal:"Continuidad hasta 20 min seguidos"},
@@ -360,10 +366,117 @@ const icono=(raw,i)=> i===0 ? "tread" : (/caminata|hecha|sesión ya/i.test(raw) 
 const app=document.getElementById("app");
 let cur={week:null,sess:null};
 
+function viewHome(){
+  const w=WEEKS.find(x=>x.n===semanaHoy()), ph=PHASES[w.phase];
+  app.innerHTML=`
+    <div class="head"><div style="flex:1">
+      <p class="eyebrow">Plan de carrera · ago 2026 – ene 2027</p>
+      <h1>Hola Carlos</h1>
+      <p class="meta">22 semanas para llegar a los 5K sin que la tibia te lo cobre.</p>
+    </div></div>
+
+    <div class="pills" style="margin-bottom:var(--sp-4)">
+      <span class="pill pill--accent">22 semanas</span>
+      <span class="pill">1 ago 2026 – 2 ene 2027</span>
+      <span class="pill">80 → 75 kg</span>
+    </div>
+
+    <button class="card card--action card--tap" id="goWeek">
+      <div class="srow">
+        <span class="fig fig--run"></span>
+        <span class="txt">
+          <span class="day">Tu semana ahora</span>
+          <span class="name">Semana ${w.n} · ${esc(ph.goal)}</span>
+          <span class="sub">${fecha(w)} · ${esc(ph.n)}</span>
+        </span>
+        <span class="chev">›</span>
+      </div>
+    </button>
+
+    <div class="card">
+      <p class="eyebrow">El objetivo</p>
+      <h2 style="margin-top:6px">5K continuos a 6:15–6:40 min/km el 31 de diciembre</h2>
+      <p class="meta" style="margin-top:8px">El 5:00 min/km es meta de 2027, no de este plan. Con periostitis
+        recurrente el factor limitante es el hueso, no el pulmón, y el hueso remodela en ciclos de 4 a 12 semanas
+        sin importar las ganas que tengas. Esto está diseñado para que en enero sigas corriendo.</p>
+      <div class="set">
+        <div class="off"><span class="what">Semana 14 · nov</span><span class="how">Test de 2 km cerca de 7:00 min/km</span></div>
+        <div class="on"><span class="what">31 dic 2026</span><span class="how">5K a 6:15–6:40 + series de 1000 m a 5:30</span></div>
+        <div class="off"><span class="what">Primavera 2027</span><span class="how">5K a 5:30 min/km</span></div>
+        <div class="off"><span class="what">Finales 2027</span><span class="how">5K a 5:00 min/km</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Cada semana</p>
+      <div class="set">
+        <div class="off"><span class="what">Mar o mié</span><span class="how">Elíptica tras pesas · 20 min · opcional</span></div>
+        <div class="on"><span class="what">Viernes</span><span class="how">Sesión de calidad · 30–45 min</span></div>
+        <div class="off"><span class="what">Sábado</span><span class="how">Base o rodaje · 30–50 min</span></div>
+        <div class="off"><span class="what">3 ×/semana</span><span class="how">Circuito antiperiostitis · 8 min</span></div>
+      </div>
+      <div class="note">Si esta semana solo puedes una sesión, haz la del <b>viernes</b>. Y si vienes fundido
+        del gimnasio, el día opcional se convierte en caminata inclinada sin culpa.</div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Qué significa cada velocidad</p>
+      <p class="meta" style="margin-top:6px">La caminadora va en km/h, el pace en min/km. Es la misma cosa vista al revés.</p>
+      <div class="set">
+        ${Object.keys(PACE).map(v=>`<div class="${v==="12.0"?"on":"off"}">
+          <span class="what">${v} km/h · ${PACE[v]}</span>
+          <span class="how">${esc(USO[v]||"")}</span></div>`).join("")}
+      </div>
+      <div class="note">Inclinación <b>1%</b> en todos los trotes y rodajes: acorta la zancada y reduce el
+        frenado del talón, que es el gesto que castiga la tibia.</div>
+    </div>
+
+    <details>
+      <summary>Las 3 reglas que evitan que lo dejes</summary>
+      <ul>
+        <li><b>Cadencia 170–180 ppm.</b> Es la variable número uno de tu periostitis. Metrónomo a 172 y corre al
+          beat. Para medirla: cuenta las pisadas de un solo pie en 30 s y multiplica por 4. Menos de 165 es arrastrar el paso.</li>
+        <li><b>La escala del dolor.</b> Molestia difusa que se va al calentar: normal. Ardor en el borde interno
+          que dura horas: repite la semana. Dolor puntual, a punta de dedo: alto total, sospecha de fractura por estrés.</li>
+        <li><b>Progresión y descarga.</b> Nunca más de 10% de trote extra de una semana a la siguiente, y descarga
+          cada 4 semanas. La periostitis siempre llega en la semana en la que te sientes invencible.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Circuito antiperiostitis · 8 min</summary>
+      <ul>
+        <li><b>Elevación de talón con rodilla flexionada 30°</b>, 3 s arriba y 3 s abajo — 3 × 15. El sóleo se
+          inserta justo donde te duele. El más importante de la lista.</li>
+        <li><b>Elevación de talón con rodilla extendida</b>, a un pie desde escalón — 3 × 12.</li>
+        <li><b>Dorsiflexión de tobillo</b> con banda, lento — 3 × 20.</li>
+        <li><b>Abducción de cadera</b> de lado o con banda — 3 × 15. Glúteo medio: causa oculta de buena parte de las periostitis.</li>
+        <li><b>Plancha lateral</b> — 3 × 30 s.</li>
+        <li><b>Rodilla a la pared</b> (movilidad de tobillo) — 2 × 10 por lado.</li>
+      </ul>
+      <p class="tiny" style="margin-top:var(--sp-3)">Después de las pesas, nunca antes de correr. Meta a diciembre: 3 × 20 de sóleo con peso.</p>
+    </details>
+
+    <details>
+      <summary>Si aparece la periostitis</summary>
+      <ul>
+        <li><b>Días 1 a 5:</b> cero carrera. Bici o elíptica 30–40 min en su lugar, mismo día y misma hora.</li>
+        <li><b>Circuito de sóleo y tibial</b> todos los días, en rango sin dolor.</li>
+        <li><b>Hielo 10 min</b> tras la sesión si hay ardor. Rodillo en la pantorrilla, nunca sobre el hueso.</li>
+        <li><b>Al volver</b>, retrocede dos semanas del plan, no a donde estabas.</li>
+        <li><b>Revisa los tenis:</b> más de 600–800 km o más de un año, cámbialos.</li>
+      </ul>
+      <p class="tiny" style="margin-top:var(--sp-3)">Dos semanas de bici te cuestan casi nada. Una fractura por estrés te cuesta tres meses.</p>
+    </details>`;
+  app.querySelector("#goWeek").onclick=()=>go(w.n);
+}
+
 function viewWeek(n){
   const w=WEEKS.find(x=>x.n===n), ph=PHASES[w.phase];
   app.innerHTML=`
-    <div class="head"><div style="flex:1">
+    <div class="head">
+      <button class="iconbtn" id="home" aria-label="Volver al inicio">‹</button>
+      <div style="flex:1">
       <p class="eyebrow">${esc(ph.n)}</p>
       <h1>Semana ${w.n}</h1>
       <p class="meta">${fecha(w)}</p>
@@ -388,6 +501,7 @@ function viewWeek(n){
     <p class="tiny" style="margin-top:var(--sp-4)">
       Si esta semana solo puedes una, haz la del viernes. Circuito antiperiostitis 3 ×/semana tras pesas.</p>`;
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>go(n,+b.dataset.s));
+  app.querySelector("#home").onclick=()=>go(null);
 }
 
 function viewSession(n,i){
@@ -470,17 +584,22 @@ function viewSession(n,i){
 }
 
 /* ================== navegación ================== */
-function render(){ cur.sess===null ? viewWeek(cur.week) : viewSession(cur.week,cur.sess); window.scrollTo(0,0) }
+const HOME={week:null,sess:null};                        // week null = pantalla de bienvenida
+function render(){
+  cur.week===null ? viewHome() : cur.sess===null ? viewWeek(cur.week) : viewSession(cur.week,cur.sess);
+  window.scrollTo(0,0);
+}
 function fromHash(){
   const m=location.hash.match(/^#s(\d+)(?:-(\d))?$/);
   return m ? {week:+m[1], sess:m[2]!==undefined?+m[2]:null} : null;
 }
 function go(week,sess=null,push=true){
   cur={week,sess};
-  if(push) history.pushState(cur,"", `#s${week}${sess!==null?"-"+sess:""}`);
+  if(push) history.pushState(cur,"", week===null ? location.pathname : `#s${week}${sess!==null?"-"+sess:""}`);
   closeSheet(); render();
 }
-addEventListener("popstate",e=>{ const st=e.state||fromHash(); if(st){cur=st;closeSheet();render()} });
+// la entrada inicial del historial no lleva state: sin el fallback a HOME, el back se queda en blanco
+addEventListener("popstate",e=>{ cur=e.state||fromHash()||HOME; closeSheet(); render() });
 
 /* ================== calendario ================== */
 const sheet=document.getElementById("sheet"), scrim=document.getElementById("scrim");
@@ -526,7 +645,7 @@ document.getElementById("nextM").onclick=()=>saltaMes(1);
 btnGo.onclick=()=>go(selSemana);
 
 function openSheet(){
-  selSemana=cur.week||1;
+  selSemana=cur.week||semanaHoy();
   const w=WEEKS.find(x=>x.n===selSemana), f=d(w.from);
   mesVista={y:f.getFullYear(),m:f.getMonth()};
   pintaCal();
@@ -559,15 +678,15 @@ function semanaHoy(){
 document.getElementById("btnToday").onclick=()=>go(semanaHoy());
 
 /* ================== arranque ================== */
-// sin almacenamiento: siempre abre en la semana de hoy, con el calendario delante
-const inicial=fromHash();
-if(inicial){ go(inicial.week, inicial.sess, false) }
-else { go(semanaHoy(), null, false); openSheet() }
+// sin almacenamiento: el enlace directo manda, si no, bienvenida
+const inicial=fromHash()||HOME;
+go(inicial.week, inicial.sess, false);
 
-// comprobación: ninguna sesión del plan debe quedarse sin traducir
+// comprobaciones: ninguna sesión sin traducir, ninguna velocidad sin explicación
 WEEKS.forEach(w=>w.s.forEach((s,i)=>{
   if(!traducir(s.raw).ok) console.warn("sin traducir:", w.n, i, s.raw);
 }));
+Object.keys(PACE).forEach(v=>{ if(!USO[v]) console.warn("velocidad sin uso:", v) });
 </script>
 </body>
 </html>
