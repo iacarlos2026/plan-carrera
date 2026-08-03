@@ -186,9 +186,10 @@ body.sheet-open .sheet{transform:translate(-50%,0)}
 .acciones{display:flex;align-items:center;gap:var(--sp-4);margin-top:var(--sp-4)}
 .ok{color:var(--accent)}
 .ok .tiny{color:var(--text-2)}
-input[type=email]{width:100%;margin:var(--sp-3) 0;padding:13px var(--sp-3);font:inherit;color:var(--text);
+input[type=email],input[type=password]{width:100%;margin:var(--sp-3) 0;padding:13px var(--sp-3);font:inherit;color:var(--text);
      background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--r-inner)}
-input[type=email]::placeholder{color:var(--text-3)}
+input[type=email][hidden]{display:none}
+input[type=email]::placeholder,input[type=password]::placeholder{color:var(--text-3)}
 .linkbtn{color:var(--accent);font-weight:600;display:inline}
 .reg{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) 0}
 .reg+.reg{border-top:1px solid var(--hairline);margin-top:var(--sp-1)}
@@ -727,29 +728,67 @@ function tarjetaResumen(n,i){
   </div>`;
 }
 
+// contraseña y no enlace: en la web app de iOS el enlace del correo abre Safari, que es
+// otro almacén de sesión, así que la app añadida a inicio se quedaba fuera para siempre.
+// El enlace sigue estando de reserva, útil en Safari si algún día se te olvida la clave.
+let ponClave=false;                                // formulario de "poner contraseña" abierto
+
 function bloqueCuenta(){
   if(!sb) return "";
   if(sesion) return `<p class="tiny" style="margin-top:var(--sp-5)">Progreso sincronizado ·
-    ${esc(sesion.user.email)} · <button class="linkbtn" id="salir">cerrar sesión</button></p>`;
+      ${esc(sesion.user.email)} · <button class="linkbtn" id="salir">cerrar sesión</button> ·
+      <button class="linkbtn" id="abreClave">poner contraseña</button></p>
+    ${ponClave?`<div class="card">
+      <p class="eyebrow">Contraseña</p>
+      <p class="meta" style="margin-top:6px">Mínimo 6 caracteres. Con ella entras en la app de la pantalla de inicio, donde el enlace del correo no llega.</p>
+      <input type="email" id="mail" autocomplete="username" value="${esc(sesion.user.email)}" hidden>
+      <input type="password" id="clave" autocomplete="new-password" placeholder="nueva contraseña" aria-label="Nueva contraseña">
+      <button class="btn" id="guardaClave">Guardar</button>
+    </div>`:""}`;
   return `<div class="card">
     <p class="eyebrow">Guarda tu progreso</p>
-    <p class="meta" style="margin-top:6px">Te mando un enlace al correo. Una vez por dispositivo y ya no vuelve a preguntarte.</p>
-    <input type="email" id="mail" inputmode="email" autocomplete="email" placeholder="tu@correo.com">
-    <button class="btn" id="entrar">Enviar enlace</button>
+    <p class="meta" style="margin-top:6px">Entra una vez por dispositivo y ya no vuelve a preguntarte.</p>
+    <input type="email" id="mail" inputmode="email" autocomplete="username" placeholder="tu@correo.com">
+    <input type="password" id="clave" autocomplete="current-password" placeholder="contraseña" aria-label="Contraseña">
+    <button class="btn" id="entrar">Entrar</button>
+    <div class="acciones"><button class="linkbtn" id="enlace">Mándame un enlace al correo</button></div>
   </div>`;
 }
 
 function cableaCuenta(){
   const salir=app.querySelector("#salir");
   if(salir) salir.onclick=()=>sb.auth.signOut();
+  const abre=app.querySelector("#abreClave");
+  if(abre) abre.onclick=()=>{ ponClave=!ponClave; render() };
+
+  const guarda=app.querySelector("#guardaClave");
+  if(guarda) guarda.onclick=async()=>{
+    const password=app.querySelector("#clave").value;
+    if(password.length<6) return alert("Mínimo 6 caracteres");
+    guarda.textContent="Guardando…";
+    const {error}=await sb.auth.updateUser({password});
+    if(error){ guarda.textContent="Error, reintentar"; return console.warn(error.message) }
+    ponClave=false; render();
+  };
+
   const entrar=app.querySelector("#entrar");
   if(entrar) entrar.onclick=async()=>{
+    const email=app.querySelector("#mail").value.trim(), password=app.querySelector("#clave").value;
+    if(!email||!password) return;
+    entrar.textContent="Entrando…";
+    const {error}=await sb.auth.signInWithPassword({email,password});
+    if(error){ entrar.textContent="No cuadra, reintentar"; console.warn(error.message) }
+    // sin render() al acertar: onAuthStateChange carga el registro y repinta
+  };
+
+  const enlace=app.querySelector("#enlace");
+  if(enlace) enlace.onclick=async()=>{
     const email=app.querySelector("#mail").value.trim();
-    if(!email) return;
-    entrar.textContent="Enviando…";
+    if(!email) return alert("Escribe tu correo primero");
+    enlace.textContent="Enviando…";
     const {error}=await sb.auth.signInWithOtp({email,
       options:{emailRedirectTo:location.origin+location.pathname}});
-    entrar.textContent = error ? "Error, reintentar" : "Revisa tu correo";
+    enlace.textContent = error ? "Error, reintentar" : "Revisa tu correo";
     if(error) console.warn(error.message);
   };
 }
