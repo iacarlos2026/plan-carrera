@@ -777,7 +777,7 @@ function cableaCuenta(){
     if(!email||!password) return;
     entrar.textContent="Entrando…";
     const {error}=await sb.auth.signInWithPassword({email,password});
-    if(error){ entrar.textContent="No cuadra, reintentar"; console.warn(error.message) }
+    if(error){ entrar.textContent="Entrar"; alert(error.message) }   // el motivo real, que "no cuadra" no dice nada
     // sin render() al acertar: onAuthStateChange carga el registro y repinta
   };
 
